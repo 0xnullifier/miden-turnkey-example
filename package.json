@@ -9,7 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@demox-labs/miden-sdk": "^0.12.5",
+    "@miden-sdk/miden-sdk": "^0.13.2",
+    "@miden-sdk/miden-turnkey": "^1.0.4",
+    "@miden-sdk/miden-turnkey-react": "^1.0.4",
     "@radix-ui/react-slot": "^1.2.4",
     "@turnkey/core": "^1.8.2",
     "@turnkey/http": "^3.15.0",

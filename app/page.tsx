@@ -1,6 +1,5 @@
 "use client";
 
-import { useMiden } from "@/hooks/use-miden";
 import { AuthState, useTurnkey } from "@turnkey/react-wallet-kit";
 import { useEffect, useState } from "react";
 import { ActionButton } from "@/components/action-button";
@@ -10,10 +9,11 @@ import { Wallet, Coins, Eye, Send as SendIcon, Github } from "lucide-react";
 import { getBalance } from "@/lib/balance";
 import { send } from "@/lib/send";
 import { MintAndConsumeProgress, MintAndConsumeStage } from "@/lib/types";
+import { useTurnkeyMiden } from "@miden-sdk/miden-turnkey-react";
 
 export default function Home() {
   const { authState, handleLogin, wallets, createWallet } = useTurnkey();
-  const { client, accountId } = useMiden();
+  const { client, accountId } = useTurnkeyMiden("https://rpc.testnet.miden.io");
 
   const [address, setAddress] = useState<string>("");
   const [ethAddress, setEthAddress] = useState<string>("");
@@ -27,7 +27,7 @@ export default function Home() {
   const [showSendModal, setShowSendModal] = useState(false);
 
   const embeddedWallets = wallets.filter(
-    (wallet) => wallet.source === "embedded"
+    (wallet) => wallet.source === "embedded",
   );
   const hasEmbeddedWallet = embeddedWallets.length > 0;
   const isAuthenticated = authState === AuthState.Authenticated;
@@ -35,14 +35,13 @@ export default function Home() {
   useEffect(() => {
     if (client && accountId) {
       const fetchAddress = async () => {
-        const { Address, AccountId, NetworkId } = await import(
-          "@demox-labs/miden-sdk"
-        );
+        const { Address, AccountId, NetworkId } =
+          await import("@miden-sdk/miden-sdk");
         const addr = Address.fromAccountId(
           AccountId.fromHex(accountId),
-          "BasicWallet"
+          "BasicWallet",
         );
-        setAddress(addr.toBech32(NetworkId.Testnet));
+        setAddress(addr.toBech32(NetworkId.testnet()));
       };
       fetchAddress();
     }
@@ -102,7 +101,7 @@ export default function Home() {
   const handleSend = async (
     toAddress: string,
     faucetId: string,
-    amount: string
+    amount: string,
   ) => {
     if (!client || !accountId) return;
 

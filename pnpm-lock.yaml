@@ -8,9 +8,15 @@ importers:
 
   .:
     dependencies:
-      '@demox-labs/miden-sdk':
-        specifier: ^0.12.5
-        version: 0.12.5(tslib@2.8.1)(typescript@5.9.3)
+      '@miden-sdk/miden-sdk':
+        specifier: ^0.13.2
+        version: 0.13.2(tslib@2.8.1)(typescript@5.9.3)
+      '@miden-sdk/miden-turnkey':
+        specifier: ^1.0.4
+        version: 1.0.4(tslib@2.8.1)(typescript@5.9.3)(zod@4.1.13)
+      '@miden-sdk/miden-turnkey-react':
+        specifier: ^1.0.4
+        version: 1.0.4(@miden-sdk/miden-sdk@0.13.2(tslib@2.8.1)(typescript@5.9.3))(@miden-sdk/miden-turnkey@1.0.4(tslib@2.8.1)(typescript@5.9.3)(zod@4.1.13))(@miden-sdk/react@0.13.3(@miden-sdk/miden-sdk@0.13.2(tslib@2.8.1)(typescript@5.9.3))(@types/react@19.2.7)(react@19.2.0)(use-sync-external-store@1.6.0(react@19.2.0)))(@turnkey/core@1.8.2(typescript@5.9.3)(zod@4.1.13))(@turnkey/react-wallet-kit@1.6.2(@types/react@19.2.7)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(typescript@5.9.3)(zod@4.1.13))(@turnkey/sdk-browser@5.13.4(typescript@5.9.3)(zod@4.1.13))(react@19.2.0)
       '@radix-ui/react-slot':
         specifier: ^1.2.4
         version: 1.2.4(@types/react@19.2.7)(react@19.2.0)
@@ -157,9 +163,6 @@ packages:
   '@babel/types@7.28.5':
     resolution: {integrity: sha512-qQ5m48eI/MFLQ5PxQj4PFaprjyCTLI37ElWMmNs0K8Lk3dVeOdNpB3ks8jc7yM5CDmVC73eMVk/trk3fgmrUpA==}
     engines: {node: '>=6.9.0'}
-
-  '@demox-labs/miden-sdk@0.12.5':
-    resolution: {integrity: sha512-Oq+MKObtOEY3aro+q1coVSc2RKrIycWbz9hBvnxqIlUkHzn6iL8X4+TG8t14co03cyuVt1dz1F13w0ScQSBMuA==}
 
   '@emnapi/core@1.7.1':
     resolution: {integrity: sha512-o1uhUASyo921r2XtHYOHy7gdkGLge8ghBEQHMWmyJFoXlpU58kIrhhN3w26lpQb6dspetweapMn2CSNwQ8I4wg==}
@@ -463,6 +466,29 @@ packages:
     resolution: {integrity: sha512-WK5TriLJT93VF3w4IjSVyveiedraZCnDhKzCPhpbeLgQeMi6zufxa3dXNc4HmAFRXq+LULPAy+Idv1rAfkReMA==}
     peerDependencies:
       react: 16 - 19
+
+  '@miden-sdk/miden-sdk@0.13.2':
+    resolution: {integrity: sha512-XfkYBHZmz+KhgMSGyrtHhUBtlVtyxrHMIemKdKzBx+3H3ijnEvemGo/26MQh6j/bFqB2ikOp8UZm+CW2tJsVvQ==}
+
+  '@miden-sdk/miden-turnkey-react@1.0.4':
+    resolution: {integrity: sha512-PKH6lSafT1W+gc41tzDObKhgvPVseh7SCtlLHitv6Nee889aiD96EiDrxIwKZ6E336GEr8hEgVPzk5S/4pvYgQ==}
+    peerDependencies:
+      '@miden-sdk/miden-sdk': ^0.13.1
+      '@miden-sdk/miden-turnkey': ^1.0.3
+      '@miden-sdk/react': ^0.13.3
+      '@turnkey/core': ^1.8.2
+      '@turnkey/react-wallet-kit': ^1.6.2
+      '@turnkey/sdk-browser': ^5.13.4
+      react: ^18.0.0 || ^19.0.0
+
+  '@miden-sdk/miden-turnkey@1.0.4':
+    resolution: {integrity: sha512-CnBLvmMunbOB8oWwcTpHZTzaIevH1ZLAUf5nb7jHduFTdVpMsHcfwS882qQ/iCIvUbQmYPXyc4en655/O5lSxw==}
+
+  '@miden-sdk/react@0.13.3':
+    resolution: {integrity: sha512-jJ/j61C/53bsDXi80AllZSygoGd5+GSFRFLSMHLIto3zO9IiQ7JTbmHOtKLp7qTh+VozLyE0wE/pTsWYoVtKQg==}
+    peerDependencies:
+      '@miden-sdk/miden-sdk': ^0.13.0
+      react: '>=18.0.0'
 
   '@msgpack/msgpack@3.1.2':
     resolution: {integrity: sha512-JEW4DEtBzfe8HvUYecLU9e6+XJnKDlUAIve8FvPzF3Kzs6Xo/KuZkZJsDH0wJXl/qEZbeeE7edxDNY3kMs39hQ==}
@@ -2852,6 +2878,24 @@ packages:
   zod@4.1.13:
     resolution: {integrity: sha512-AvvthqfqrAhNH9dnfmrfKzX5upOdjUVJYFqNSlkmGf64gRaTzlPwz99IHYnVs28qYAybvAlBV+H7pn0saFY4Ig==}
 
+  zustand@5.0.11:
+    resolution: {integrity: sha512-fdZY+dk7zn/vbWNCYmzZULHRrss0jx5pPFiOuMZ/5HJN6Yv3u+1Wswy/4MpZEkEGhtNH+pwxZB8OKgUBPzYAGg==}
+    engines: {node: '>=12.20.0'}
+    peerDependencies:
+      '@types/react': '>=18.0.0'
+      immer: '>=9.0.6'
+      react: '>=18.0.0'
+      use-sync-external-store: '>=1.2.0'
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      immer:
+        optional: true
+      react:
+        optional: true
+      use-sync-external-store:
+        optional: true
+
 snapshots:
 
   '@adraffy/ens-normalize@1.10.1': {}
@@ -2959,16 +3003,6 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.27.1
       '@babel/helper-validator-identifier': 7.28.5
-
-  '@demox-labs/miden-sdk@0.12.5(tslib@2.8.1)(typescript@5.9.3)':
-    dependencies:
-      '@rollup/plugin-typescript': 12.3.0(tslib@2.8.1)(typescript@5.9.3)
-      dexie: 4.2.1
-      glob: 11.1.0
-    transitivePeerDependencies:
-      - rollup
-      - tslib
-      - typescript
 
   '@emnapi/core@1.7.1':
     dependencies:
@@ -3251,6 +3285,72 @@ snapshots:
     dependencies:
       lottie-web: 5.13.0
       react: 19.2.0
+
+  '@miden-sdk/miden-sdk@0.13.2(tslib@2.8.1)(typescript@5.9.3)':
+    dependencies:
+      '@rollup/plugin-typescript': 12.3.0(tslib@2.8.1)(typescript@5.9.3)
+      dexie: 4.2.1
+      glob: 11.1.0
+    transitivePeerDependencies:
+      - rollup
+      - tslib
+      - typescript
+
+  '@miden-sdk/miden-turnkey-react@1.0.4(@miden-sdk/miden-sdk@0.13.2(tslib@2.8.1)(typescript@5.9.3))(@miden-sdk/miden-turnkey@1.0.4(tslib@2.8.1)(typescript@5.9.3)(zod@4.1.13))(@miden-sdk/react@0.13.3(@miden-sdk/miden-sdk@0.13.2(tslib@2.8.1)(typescript@5.9.3))(@types/react@19.2.7)(react@19.2.0)(use-sync-external-store@1.6.0(react@19.2.0)))(@turnkey/core@1.8.2(typescript@5.9.3)(zod@4.1.13))(@turnkey/react-wallet-kit@1.6.2(@types/react@19.2.7)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(typescript@5.9.3)(zod@4.1.13))(@turnkey/sdk-browser@5.13.4(typescript@5.9.3)(zod@4.1.13))(react@19.2.0)':
+    dependencies:
+      '@miden-sdk/miden-sdk': 0.13.2(tslib@2.8.1)(typescript@5.9.3)
+      '@miden-sdk/miden-turnkey': 1.0.4(tslib@2.8.1)(typescript@5.9.3)(zod@4.1.13)
+      '@miden-sdk/react': 0.13.3(@miden-sdk/miden-sdk@0.13.2(tslib@2.8.1)(typescript@5.9.3))(@types/react@19.2.7)(react@19.2.0)(use-sync-external-store@1.6.0(react@19.2.0))
+      '@turnkey/core': 1.8.2(typescript@5.9.3)(zod@4.1.13)
+      '@turnkey/react-wallet-kit': 1.6.2(@types/react@19.2.7)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(typescript@5.9.3)(zod@4.1.13)
+      '@turnkey/sdk-browser': 5.13.4(typescript@5.9.3)(zod@4.1.13)
+      react: 19.2.0
+
+  '@miden-sdk/miden-turnkey@1.0.4(tslib@2.8.1)(typescript@5.9.3)(zod@4.1.13)':
+    dependencies:
+      '@miden-sdk/miden-sdk': 0.13.2(tslib@2.8.1)(typescript@5.9.3)
+      '@turnkey/core': 1.8.2(typescript@5.9.3)(zod@4.1.13)
+      '@turnkey/http': 3.15.0
+      '@turnkey/sdk-browser': 5.13.4(typescript@5.9.3)(zod@4.1.13)
+    transitivePeerDependencies:
+      - '@azure/app-configuration'
+      - '@azure/cosmos'
+      - '@azure/data-tables'
+      - '@azure/identity'
+      - '@azure/keyvault-secrets'
+      - '@azure/storage-blob'
+      - '@capacitor/preferences'
+      - '@deno/kv'
+      - '@netlify/blobs'
+      - '@planetscale/database'
+      - '@react-native-async-storage/async-storage'
+      - '@turnkey/react-native-passkey-stamper'
+      - '@upstash/redis'
+      - '@vercel/blob'
+      - '@vercel/functions'
+      - '@vercel/kv'
+      - aws4fetch
+      - bufferutil
+      - db0
+      - encoding
+      - ioredis
+      - react-native-keychain
+      - rollup
+      - tslib
+      - typescript
+      - uploadthing
+      - utf-8-validate
+      - zod
+
+  '@miden-sdk/react@0.13.3(@miden-sdk/miden-sdk@0.13.2(tslib@2.8.1)(typescript@5.9.3))(@types/react@19.2.7)(react@19.2.0)(use-sync-external-store@1.6.0(react@19.2.0))':
+    dependencies:
+      '@miden-sdk/miden-sdk': 0.13.2(tslib@2.8.1)(typescript@5.9.3)
+      react: 19.2.0
+      zustand: 5.0.11(@types/react@19.2.7)(react@19.2.0)(use-sync-external-store@1.6.0(react@19.2.0))
+    transitivePeerDependencies:
+      - '@types/react'
+      - immer
+      - use-sync-external-store
 
   '@msgpack/msgpack@3.1.2': {}
 
@@ -6128,3 +6228,9 @@ snapshots:
       zod: 4.1.13
 
   zod@4.1.13: {}
+
+  zustand@5.0.11(@types/react@19.2.7)(react@19.2.0)(use-sync-external-store@1.6.0(react@19.2.0)):
+    optionalDependencies:
+      '@types/react': 19.2.7
+      react: 19.2.0
+      use-sync-external-store: 1.6.0(react@19.2.0)

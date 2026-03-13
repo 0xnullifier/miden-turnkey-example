@@ -5,7 +5,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 import type { Turnkey } from "./types";
-import { testSigBytes } from "./constant";
+import { createKey } from "next/dist/shared/lib/router/router";
 
 export const fromTurnkeySig = (sig: { r: string; s: string; v: string }) => {
   // TODO: bug in miden crypto where there is an extra byte in the signature buffer
@@ -40,12 +40,15 @@ export async function fetchUncompressedPublicKey(input: {
   organizationId: string;
 }): Promise<string> {
   const { client, privateKeyId, organizationId } = input;
-
+  console.log(
+    await client.getPrivateKeys({
+      organizationId,
+    }),
+  );
   const keyInfo = await client.getPrivateKey({
     organizationId,
     privateKeyId,
   });
-
   const uncompressedPublicKey = keyInfo.privateKey.publicKey;
   return uncompressedPublicKey;
 }
@@ -56,7 +59,7 @@ export function isValidUuid(s: string): boolean {
 }
 
 export const evmPkToCommitment = async (compressedPk: string) => {
-  const { Felt, Rpo256, FeltArray } = await import("@demox-labs/miden-sdk");
+  const { Felt, Rpo256, FeltArray } = await import("@miden-sdk/miden-sdk");
   const bytes = hexToBytes(compressedPk);
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 
@@ -64,7 +67,7 @@ export const evmPkToCommitment = async (compressedPk: string) => {
   // 4 bytes per felt therefore a 9 felt array
   const felts = Array.from(
     { length: 8 },
-    (_, i) => new Felt(BigInt(view.getUint32(i * 4, true)))
+    (_, i) => new Felt(BigInt(view.getUint32(i * 4, true))),
   );
   // push the last 33rd byte
   felts.push(new Felt(BigInt(bytes[32])));

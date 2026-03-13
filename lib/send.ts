@@ -1,15 +1,13 @@
 import { toast } from "sonner";
 
 export async function send(
-  midenParaClient: import("@demox-labs/miden-sdk").WebClient,
+  midenParaClient: import("@miden-sdk/miden-sdk").WebClient,
   fromAccountId: string,
   toAddress: string,
   faucetId: string,
-  amount: bigint
+  amount: bigint,
 ) {
-  const { Address, AccountId, NoteType } = await import(
-    "@demox-labs/miden-sdk"
-  );
+  const { Address, AccountId, NoteType } = await import("@miden-sdk/miden-sdk");
 
   const toAddr = Address.fromBech32(toAddress);
   const fromAddr = AccountId.fromHex(fromAccountId);
@@ -24,7 +22,7 @@ export async function send(
     toAddr.accountId(),
     AccountId.fromHex(faucetId),
     NoteType.Private,
-    amount * BigInt(1e8)
+    amount * BigInt(1e8),
   );
   const newSendTransactionRequestTime =
     performance.now() - newSendTransactionRequestStart;
@@ -32,7 +30,7 @@ export async function send(
   const executeStart = performance.now();
   const executedTx = await midenParaClient.executeTransaction(
     from.id(),
-    sendTxRequest
+    sendTxRequest,
   );
   const executeTransactionTime = performance.now() - executeStart;
 
@@ -43,7 +41,7 @@ export async function send(
   const submitStart = performance.now();
   const submissionHeight = await midenParaClient.submitProvenTransaction(
     provenTx,
-    executedTx
+    executedTx,
   );
   const submitProvenTransactionTime = performance.now() - submitStart;
 
@@ -51,7 +49,7 @@ export async function send(
 
   await midenParaClient.sendPrivateNote(
     outputNote,
-    Address.fromBech32(toAddress)
+    Address.fromBech32(toAddress),
   );
   toast.success("Transaction Completed", {
     description: `Sent Transaction of ${amount} MID to ${toAddress}`,
@@ -63,7 +61,7 @@ export async function send(
             .executedTransaction()
             .id()
             .toHex()}`,
-          "_blank"
+          "_blank",
         );
       },
     },

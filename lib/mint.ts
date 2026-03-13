@@ -4,15 +4,14 @@ import { toast } from "sonner";
 
 export async function createFaucetMintAndConsume(
   // client from useMiden hook
-  client: import("@demox-labs/miden-sdk").WebClient,
+  client: import("@miden-sdk/miden-sdk").WebClient,
   accountId: string,
   setProgress: React.Dispatch<
     React.SetStateAction<MintAndConsumeProgress | null>
-  >
+  >,
 ) {
-  const { WebClient, AccountStorageMode, NoteType, AccountId } = await import(
-    "@demox-labs/miden-sdk"
-  );
+  const { WebClient, AccountStorageMode, NoteType, AccountId } =
+    await import("@miden-sdk/miden-sdk");
   setProgress({ stage: MintAndConsumeStage.CreatingFaucet });
   const newClient = await WebClient.createClient(); // default endpoint is tesnet
   await newClient.syncState();
@@ -22,7 +21,7 @@ export async function createFaucetMintAndConsume(
     "MID",
     8,
     BigInt(1_000_000_0000_00),
-    1
+    1,
   );
   console.log("Created faucet with ID:", faucet.id().toString());
   setProgress((state) => ({
@@ -43,11 +42,11 @@ export async function createFaucetMintAndConsume(
     to.id(),
     faucet.id(),
     NoteType.Public,
-    BigInt(1000) * BigInt(1e8)
+    BigInt(1000) * BigInt(1e8),
   );
   const txHash = await newClient.submitNewTransaction(
     faucet.id(),
-    mintTxRequest
+    mintTxRequest,
   );
   console.log("Mint Tx Hash:", txHash.toString());
   setProgress((state) => ({
@@ -63,13 +62,11 @@ export async function createFaucetMintAndConsume(
   }));
   await client.syncState();
   const mintedNotes = await client.getConsumableNotes(to.id());
-  const mintedNoteIds = mintedNotes.map((n) =>
-    n.inputNoteRecord().id().toString()
-  );
+  const mintedNoteIds = mintedNotes.map((n) => n.inputNoteRecord().toNote());
   const consumeTxRequest = client.newConsumeTransactionRequest(mintedNoteIds);
   const consumeTxHash = await client.submitNewTransaction(
     to.id(),
-    consumeTxRequest
+    consumeTxRequest,
   );
   await client.syncState();
   console.log("Consume Tx Hash:", consumeTxHash.toHex());
@@ -87,7 +84,7 @@ export async function createFaucetMintAndConsume(
       onClick: () => {
         window.open(
           `https://testnet.midenscan.com/tx/${consumeTxHash.toHex()}`,
-          "_blank"
+          "_blank",
         );
       },
     },
